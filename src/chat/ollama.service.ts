@@ -13,7 +13,7 @@ export interface OllamaToolCall {
   type: 'function';
   function: {
     name: string;
-    arguments: string;
+    arguments: string | Record<string, unknown>;
   };
 }
 
@@ -92,9 +92,11 @@ export class OllamaService {
       }
 
       for (const toolCall of response.tool_calls) {
-        const args = JSON.parse(toolCall.function.arguments);
+        const args =
+          typeof toolCall.function.arguments === 'string'
+            ? JSON.parse(toolCall.function.arguments)
+            : toolCall.function.arguments;
         const result = await executeToolCall(toolCall.function.name, args);
-
         currentMessages.push({
           role: 'tool',
           content: result,

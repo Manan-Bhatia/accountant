@@ -53,7 +53,7 @@ export class RecurringTemplate {
   @JoinColumn({ name: 'categoryId' })
   category: Category | null;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   scheduleDescription: string | null;
 
   @Column()
